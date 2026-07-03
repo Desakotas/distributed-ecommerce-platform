@@ -3,8 +3,6 @@ package org.example.distributed_ecommerce_platform.controllers;
 import lombok.RequiredArgsConstructor;
 import org.example.distributed_ecommerce_platform.dto.ProductRequest;
 import org.example.distributed_ecommerce_platform.dto.ProductResponse;
-import org.example.distributed_ecommerce_platform.models.Product;
-import org.example.distributed_ecommerce_platform.repository.ProductRepository;
 import org.example.distributed_ecommerce_platform.services.ProductService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

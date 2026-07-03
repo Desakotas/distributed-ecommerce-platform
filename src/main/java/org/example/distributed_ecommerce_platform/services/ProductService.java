@@ -15,9 +15,10 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor
 public class ProductService {
     private final ProductRepository productRepository;
-    public ProductResponse  createProduct(ProductRequest productRequest) {
+
+    public ProductResponse createProduct(ProductRequest productRequest) {
         Product product = new Product();
-        updateProductFromRequest(product,productRequest);
+        updateProductFromRequest(product, productRequest);
         Product saveProduct = productRepository.save(product);
         return mapToProductResponse(saveProduct);
     }
@@ -44,10 +45,10 @@ public class ProductService {
         product.setStockQuantity(productRequest.getStockQuantity());
     }
 
-    public Optional<ProductResponse>  updateProduct(Long id, ProductRequest productRequest) {
-        return productRepository.findById(id).
-                map(existingProduct ->{
-                    updateProductFromRequest(existingProduct,productRequest);
+    public Optional<ProductResponse> updateProduct(Long id, ProductRequest productRequest) {
+        return productRepository.findById(id)
+                .map(existingProduct -> {
+                    updateProductFromRequest(existingProduct, productRequest);
                     Product savedProduct = productRepository.save(existingProduct);
                     return mapToProductResponse(savedProduct);
                 });

@@ -1,7 +1,6 @@
 package org.example.distributed_ecommerce_platform.dto;
 
 import lombok.Data;
-import org.example.distributed_ecommerce_platform.models.UserRole;
 
 @Data
 public class UserRequest {

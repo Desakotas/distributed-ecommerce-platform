@@ -3,12 +3,10 @@ package org.example.distributed_ecommerce_platform.controllers;
 import lombok.RequiredArgsConstructor;
 import org.example.distributed_ecommerce_platform.dto.UserRequest;
 import org.example.distributed_ecommerce_platform.dto.UserResponse;
-import org.example.distributed_ecommerce_platform.models.User;
 import org.example.distributed_ecommerce_platform.services.UserService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.ArrayList;
 import java.util.List;
 
 @RestController

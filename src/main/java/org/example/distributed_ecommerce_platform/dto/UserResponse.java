@@ -4,7 +4,7 @@ import lombok.Data;
 import org.example.distributed_ecommerce_platform.models.UserRole;
 
 @Data
-public class UserResponse  {
+public class UserResponse {
     private String id;
     private String firstName;
     private String lastName;

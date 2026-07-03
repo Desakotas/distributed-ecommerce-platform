@@ -1,6 +1,5 @@
 package org.example.distributed_ecommerce_platform.services;
 
-import io.micrometer.observation.ObservationFilter;
 import lombok.RequiredArgsConstructor;
 import org.example.distributed_ecommerce_platform.dto.OrderItemDTO;
 import org.example.distributed_ecommerce_platform.dto.OrderResponse;
@@ -10,10 +9,8 @@ import org.example.distributed_ecommerce_platform.repository.UserRepository;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
-import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
@@ -22,7 +19,7 @@ public class OrderService {
     private final UserRepository userRepository;
     private final OrderRepository orderRepository;
 
-    public Optional<OrderResponse>  createOrder(String userId) {
+    public Optional<OrderResponse> createOrder(String userId) {
 
         //Validate for cart item
         List<CartItem> cartItems = cartService.getCart(userId);

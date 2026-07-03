@@ -1,8 +1,5 @@
 package org.example.distributed_ecommerce_platform.models;
 
-import jakarta.persistence.Entity;
-import lombok.Data;
-import lombok.NoArgsConstructor;
 import jakarta.persistence.*;
 import lombok.Data;
 import lombok.NoArgsConstructor;

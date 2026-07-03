@@ -8,9 +8,7 @@ import org.example.distributed_ecommerce_platform.models.Address;
 import org.example.distributed_ecommerce_platform.models.User;
 import org.example.distributed_ecommerce_platform.repository.UserRepository;
 import org.springframework.stereotype.Service;
-import org.springframework.web.bind.annotation.RequestBody;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
@@ -32,7 +30,7 @@ public class UserService {
 
     public void addUser(UserRequest userRequest) {
         User user = new User();
-        updateUserFromRequest(user,userRequest);
+        updateUserFromRequest(user, userRequest);
         userRepository.save(user);
     }
 
@@ -41,7 +39,7 @@ public class UserService {
         user.setLastName(userRequest.getLastName());
         user.setEmail(userRequest.getEmail());
         user.setPhone(userRequest.getPhone());
-        if(userRequest.getAddress()!=null) {
+        if (userRequest.getAddress() != null) {
             Address address = new Address();
             address.setStreet(userRequest.getAddress().getStreet());
             address.setState(userRequest.getAddress().getState());
@@ -60,7 +58,7 @@ public class UserService {
     public boolean updateUser(Long id, UserRequest updatedUserRequest) {
         return userRepository.findById(id)
                 .map(existingUser -> {
-                    updateUserFromRequest(existingUser,updatedUserRequest);
+                    updateUserFromRequest(existingUser, updatedUserRequest);
                     userRepository.save(existingUser);
                     return true;
                 }).orElse(false);
